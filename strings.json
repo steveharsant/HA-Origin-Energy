@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Origin Energy",
+        "description": "Enter your Origin Energy account credentials.",
+        "data": {
+          "email": "Email address",
+          "password": "Password",
+          "agreement_id": "Agreement ID"
+        },
+        "data_description": {
+          "agreement_id": "Found in your Origin Energy account URL or billing documents (e.g. 19861832)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password",
+      "invalid_agreement": "Agreement ID not found or no data returned",
+      "cannot_connect": "Unable to connect to Origin Energy API"
+    },
+    "abort": {
+      "already_configured": "Origin Energy is already configured"
+    }
+  }
+}
