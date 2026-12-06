@@ -8,7 +8,7 @@
           "redirect_url": "Address after login"
         },
         "data_description": {
-          "redirect_url": "Starts with https://www.originenergy.com.au/ and contains code= and state="
+          "redirect_url": "The whole address from the browser, including code= and state="
         }
       },
       "reauth_confirm": {
@@ -18,7 +18,7 @@
           "redirect_url": "Address after login"
         },
         "data_description": {
-          "redirect_url": "Starts with https://www.originenergy.com.au/ and contains code= and state="
+          "redirect_url": "The whole address from the browser, including code= and state="
         }
       }
     },
