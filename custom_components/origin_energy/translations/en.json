@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Log in to Origin Energy",
+        "description": "Origin needs a one-time code (SMS or email) for each login, and Home Assistant cannot receive it. Log in once in your browser instead:\n\n1. Open [this Origin login link]({url}) in your browser.\n2. Log in and enter Origin's one-time code.\n3. When Origin opens your account page, copy the whole address from the browser's address bar (it contains `code=`) and paste it below within a few minutes.\n\nHome Assistant then stays logged in by itself. {detail}",
+        "data": {
+          "redirect_url": "Address after login"
+        },
+        "data_description": {
+          "redirect_url": "Starts with https://www.originenergy.com.au/ and contains code= and state="
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in to Origin Energy again",
+        "description": "Origin ended the Home Assistant session. Log in again:\n\n1. Open [this Origin login link]({url}) in your browser.\n2. Log in and enter Origin's one-time code.\n3. Copy the whole address that Origin opens (it contains `code=`) and paste it below within a few minutes. {detail}",
+        "data": {
+          "redirect_url": "Address after login"
+        },
+        "data_description": {
+          "redirect_url": "Starts with https://www.originenergy.com.au/ and contains code= and state="
+        }
+      }
+    },
+    "error": {
+      "no_code": "The address has no login code. Copy the address Origin opens after you log in.",
+      "state_mismatch": "The address is from an older login link. Use the link on this page and try again.",
+      "login_error": "Origin reported a login error.",
+      "invalid_code": "Origin did not accept the login code. It works once and expires after a few minutes. Log in again with the new link.",
+      "cannot_connect": "Cannot connect to Origin Energy. Try again later.",
+      "no_electricity": "The Origin account has no electricity contract."
+    },
+    "abort": {
+      "already_configured": "This Origin account is already set up.",
+      "reauth_successful": "Logged in to Origin Energy again.",
+      "wrong_account": "You logged in to a different Origin account. Log in with the account this entry uses.",
+      "no_account_id": "Origin did not return an account identifier."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_bill_cost": { "name": "Current bill cost" },
+      "current_bill_usage_cost": { "name": "Current bill usage cost" },
+      "current_bill_supply_cost": { "name": "Current bill supply cost" },
+      "current_bill_earnings": { "name": "Current bill feed-in earnings" },
+      "current_bill_net": { "name": "Current bill net" },
+      "current_bill_cost_per_day": { "name": "Net cost per day" },
+      "predicted_bill": { "name": "Predicted bill" },
+      "current_bill_consumed_energy": { "name": "Current bill grid consumption" },
+      "current_bill_feed_in_energy": { "name": "Current bill feed-in energy" },
+      "billing_period_start": { "name": "Billing period start" },
+      "billing_period_end": { "name": "Billing period end" },
+      "billing_period_days_elapsed": { "name": "Billing period days elapsed" },
+      "billing_period_days_remaining": { "name": "Billing period days remaining" },
+      "last_meter_reading": { "name": "Last meter reading" }
+    }
+  }
+}

@@ -1,49 +1,81 @@
-# Origin Energy — Home Assistant Custom Component
+# Origin Energy for Home Assistant
 
-Adds Origin Energy electricity usage sensors to Home Assistant via the Origin Energy GraphQL API.
+Shows your Origin Energy electricity bill so far, and adds Origin's hourly
+cost and usage to the Home Assistant Energy dashboard.
 
-## Installation
+It reads the same data as Origin's My Account website. Origin does not offer a
+public API; if Origin changes its website, this integration can stop working.
 
-1. Copy the `custom_components/origin_energy` folder into your HA config directory:
-   ```
-   <config>/custom_components/origin_energy/
-   ```
+## Install with HACS
 
-2. Restart Home Assistant.
+1. In HACS, open the menu (⋮) → **Custom repositories**.
+2. Add `https://github.com/steveharsant/HA-Origin-Energy` with the type **Integration**.
+3. Find **Origin Energy** in HACS and select **Download**.
+4. Restart Home Assistant.
 
-3. Go to **Settings → Devices & Services → Add Integration** and search for **Origin Energy**.
+## Set up
 
-4. Enter your credentials:
-   - **Email** — your Origin Energy login email
-   - **Password** — your Origin Energy password
-   - **Agreement ID** — found in your Origin Energy account URL when logged in (e.g. `19861832`)
+Origin asks for a one-time code (SMS or email) at every login, and Home
+Assistant cannot receive it. So you log in once in your browser:
+
+1. Go to **Settings → Devices & services → Add integration → Origin Energy**.
+2. Open the login link that the form shows, log in, and enter Origin's code.
+3. Origin then opens your account page. Copy the whole address from the
+   browser's address bar (it contains `code=`) and paste it into the form
+   within a few minutes.
+
+Home Assistant then stays logged in with a refresh token. It does not store
+your password. If Origin ends the session (for example, after a password
+change), Home Assistant shows a **Reconfigure** notice; repeat the steps above.
+
+The integration finds your current electricity contract by itself. Origin
+issues a new contract number at each renewal.
 
 ## Sensors
 
-All sensors are grouped under a single **Origin Energy** device.
+All sensors are on one **Origin Energy** device. Totals cover the current
+billing cycle and include only the hours that Origin has meter data for.
 
-| Sensor | Description | Unit |
-|---|---|---|
-| Current Bill Cost | Total cost so far this billing period | AUD |
-| Current Bill Usage Cost | Energy usage component of the bill | AUD |
-| Current Bill Supply Cost | Daily supply/connection charge component | AUD |
-| Current Bill Net | Total cost minus feed-in earnings | AUD |
-| Current Bill Cost Per Day | Average daily net cost | AUD |
-| Predicted Bill | Projected full-cycle bill based on daily average | AUD |
-| Current Bill Consumed Energy | kWh consumed from grid this period | kWh |
-| Current Bill Feed-in Energy | kWh exported to grid this period | kWh |
-| Current Bill Feed-in Earnings | $ earned from solar feed-in this period | AUD |
-| Billing Period Days Elapsed | Days since billing period started | days |
-| Billing Period Days Remaining | Days until billing period ends | days |
-| Last Meter Reading Date | Timestamp of the most recent meter read | timestamp |
+| Sensor | Description |
+|---|---|
+| Current bill cost | Usage and supply charges so far |
+| Current bill usage cost | Usage charges so far |
+| Current bill supply cost | Daily supply charges so far |
+| Current bill feed-in earnings | Solar feed-in credit so far |
+| Current bill net | Cost minus feed-in earnings |
+| Net cost per day | Average net cost of the whole days with data |
+| Predicted bill | Net cost per day × days in the cycle |
+| Current bill grid consumption | kWh from the grid so far |
+| Current bill feed-in energy | kWh sent to the grid so far |
+| Billing period start / end | Dates of the current cycle |
+| Billing period days elapsed / remaining | Days in the cycle |
+| Last meter reading | Time of the latest data Origin has |
 
-## Update Frequency
+## Energy dashboard
 
-Data is polled every **30 minutes**. Origin Energy typically updates meter data once per day so more frequent polling is unnecessary.
+Origin's meter data arrives one to two days late, so sensors cannot place it
+on the right hours. The integration writes hourly statistics instead, filled
+back to the start of your current contract:
 
-## Energy Dashboard
+| Statistic | Use in the Energy dashboard |
+|---|---|
+| `origin_energy:grid_cost` | Grid consumption → *Use an entity tracking the total costs* |
+| `origin_energy:feed_in_earnings` | Return to grid → *Use an entity tracking the total received* |
+| `origin_energy:grid_consumption` | Grid consumption (if you have no local meter) |
+| `origin_energy:grid_feed_in` | Return to grid (if you have no local meter) |
 
-To use the **Consumed Energy** and **Feed-in Energy** sensors in the HA Energy Dashboard:
-1. Go to **Settings → Dashboards → Energy**
-2. Under **Electricity grid**, add `Current Bill Consumed Energy` as *Grid consumption*
-3. Under **Solar panels**, add `Current Bill Feed-in Energy` as *Return to grid*
+Costs include the daily supply charge. Recent days update as Origin receives
+meter reads.
+
+## Update frequency
+
+Origin is polled every hour.
+
+## Development
+
+```sh
+pip install -r requirements_test.txt ruff mypy
+ruff check . && ruff format --check .
+mypy --strict --ignore-missing-imports custom_components/origin_energy
+pytest
+```
